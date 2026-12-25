@@ -68,6 +68,8 @@ export async function migrate() {
         non_grocery BOOLEAN NOT NULL DEFAULT FALSE,
         notes TEXT CONSTRAINT grocery_entries_notes_length_check
           CHECK (notes IS NULL OR char_length(notes) <= 100),
+        shelf_life_type TEXT CONSTRAINT grocery_entries_shelf_life_type_check
+          CHECK (shelf_life_type IS NULL OR shelf_life_type IN ('perishable', 'pantry_bulk', 'non_food')),
         created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
         updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
       )
@@ -90,6 +92,22 @@ export async function migrate() {
         ALTER TABLE grocery_entries
         ADD CONSTRAINT grocery_entries_notes_length_check
         CHECK (notes IS NULL OR char_length(notes) <= 100)
+      `
+    }
+    await tx`ALTER TABLE grocery_entries ADD COLUMN IF NOT EXISTS shelf_life_type TEXT`
+    const shelfLifeConstraint = await tx<{ exists: boolean }[]>`
+      SELECT EXISTS (
+        SELECT 1
+        FROM pg_constraint
+        WHERE conname = 'grocery_entries_shelf_life_type_check'
+          AND conrelid = 'grocery_entries'::regclass
+      ) AS exists
+    `
+    if (!shelfLifeConstraint[0]?.exists) {
+      await tx`
+        ALTER TABLE grocery_entries
+        ADD CONSTRAINT grocery_entries_shelf_life_type_check
+        CHECK (shelf_life_type IS NULL OR shelf_life_type IN ('perishable', 'pantry_bulk', 'non_food'))
       `
     }
     await tx`CREATE INDEX IF NOT EXISTS grocery_entries_item_idx ON grocery_entries (lower(item))`
@@ -450,7 +468,7 @@ export async function migrate() {
         entries.item, stores.name AS location, entries.size, entries.unit,
         entries.price, entries.cost_per_unit, entries.sale_item, entries.non_grocery,
         entries.notes, entries.created_at, entries.updated_at, categories.name AS category,
-        entries.position
+        entries.position, entries.shelf_life_type
       FROM grocery_entries entries
       INNER JOIN grocery_receipts receipts ON receipts.id = entries.receipt_id
       INNER JOIN grocery_stores stores ON stores.id = receipts.store_id
@@ -475,6 +493,7 @@ export type GroceryEntry = {
   saleItem: boolean
   nonGrocery: boolean
   notes: string | null
+  shelfLifeType: 'perishable' | 'pantry_bulk' | 'non_food' | null
   category: string | null
   position: number
   createdAt: string
