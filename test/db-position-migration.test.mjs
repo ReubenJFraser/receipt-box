@@ -18,8 +18,8 @@ describe('line position migration', () => {
     assert.match(db, /WHERE receipt_id IN \(SELECT receipt_id FROM grocery_entries WHERE position IS NULL\)/)
   })
 
-  test('exposes position as the last column of grocery_entry_details', () => {
-    assert.match(db, /categories\.name AS category,\s+entries\.position\s+FROM grocery_entries entries/)
+  test('exposes position before shelf life in grocery_entry_details', () => {
+    assert.match(db, /categories\.name AS category,\s+entries\.position,\s*entries\.shelf_life_type\s+FROM grocery_entries entries/)
   })
 
   test('every entry insert assigns a position', async () => {

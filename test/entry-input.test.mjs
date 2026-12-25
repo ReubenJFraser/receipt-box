@@ -26,7 +26,8 @@ describe('normalizeEntry', () => {
       costPerUnit: 2.25,
       saleItem: false,
       nonGrocery: false,
-      notes: null
+      notes: null,
+      shelfLifeType: 'perishable'
     })
   })
 
@@ -62,7 +63,8 @@ describe('normalizeEntry', () => {
       costPerUnit: 1.75,
       saleItem: true,
       nonGrocery: true,
-      notes: 'clearance'
+      notes: 'clearance',
+      shelfLifeType: 'non_food'
     })
   })
 
@@ -116,6 +118,15 @@ describe('normalizeEntry', () => {
         message
       )
     }
+  })
+
+  test('distinguishes explicit clear, inference and omitted update', () => {
+    assert.equal(normalizeEntry(validEntry).shelfLifeType, 'perishable')
+    assert.equal(normalizeEntry({ ...validEntry, shelfLifeType: null }).shelfLifeType, null)
+    assert.equal(normalizeEntry({ ...validEntry, shelf_life_type: null }).shelfLifeType, null)
+    assert.equal(normalizeEntry({ ...validEntry, shelfLifeType: 'pantry_bulk' }, { inferShelfLife: false }).shelfLifeType, 'pantry_bulk')
+    assert.equal(normalizeEntry({ ...validEntry, shelfLifeType: null }, { inferShelfLife: false }).shelfLifeType, null)
+    assert.equal(Object.hasOwn(normalizeEntry(validEntry, { inferShelfLife: false }), 'shelfLifeType'), false)
   })
 
   test('accepts free items', () => {

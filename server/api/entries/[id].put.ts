@@ -6,7 +6,7 @@ import { applyCategoryAssignments, categoryAssignments, lockItemWrites } from '.
 export default defineEventHandler(async (event) => {
   const id = getRouterParam(event, 'id')
   if (!id || !/^\d+$/.test(id)) throw createError({ statusCode: 400, statusMessage: 'Invalid entry id' })
-  const input = normalizeEntry(await readBody(event))
+  const input = normalizeEntry(await readBody(event), { inferShelfLife: false })
   const sql = db()
   const row = await sql.begin(async (tx) => {
     await lockItemWrites(tx)
@@ -21,6 +21,7 @@ export default defineEventHandler(async (event) => {
         item = ${input.item}, size = ${input.size}, unit = ${input.unit}, price = ${input.price},
         sale_item = ${input.saleItem},
         non_grocery = ${input.nonGrocery}, notes = ${input.notes},
+        shelf_life_type = CASE WHEN ${input.shelfLifeType !== undefined} THEN ${input.shelfLifeType ?? null}::text ELSE shelf_life_type END,
         updated_at = now()
       WHERE id = ${id}
       RETURNING id

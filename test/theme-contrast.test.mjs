@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 
-const stylesheet = await readFile(new URL('../app/assets/css/main.css', import.meta.url), 'utf8')
+const stylesheet = (await readFile(new URL('../app/assets/css/main.css', import.meta.url), 'utf8')).replace(/\r\n/g, '\n')
 
 function tokens(selector) {
   const block = stylesheet.match(new RegExp(`\\n${selector.replace('.', '\\.')} \\{\\n([\\s\\S]*?)\\n\\}`))

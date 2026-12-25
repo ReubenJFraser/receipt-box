@@ -57,7 +57,7 @@ describe('App header at large text sizes', () => {
 
   it('keeps a visible text label on every header navigation link', async () => {
     const nav = await headerNav()
-    expect(nav.findAll('a').map(a => a.text())).toEqual(['Receipts', 'Highlights', 'Recipes', 'Manage'])
+    expect(nav.findAll('a').map(a => a.text())).toEqual(['Receipts', 'Import', 'Highlights', 'Recipes', 'Manage'])
   })
 })
 
@@ -113,9 +113,9 @@ describe('App header Ask entry', () => {
     if (shown) {
       const ask = nav.findAll('a').find(a => a.text() === 'Ask')!
       expect(ask.attributes('href')).toBe('/ask')
-      expect(nav.findAll('a').map(a => a.text())).toEqual(['Receipts', 'Highlights', 'Ask', 'Recipes', 'Manage'])
+      expect(nav.findAll('a').map(a => a.text())).toEqual(['Receipts', 'Import', 'Highlights', 'Ask', 'Recipes', 'Manage'])
     } else {
-      expect(nav.findAll('a').map(a => a.text())).toEqual(['Receipts', 'Highlights', 'Recipes', 'Manage'])
+      expect(nav.findAll('a').map(a => a.text())).toEqual(['Receipts', 'Import', 'Highlights', 'Recipes', 'Manage'])
     }
   })
 

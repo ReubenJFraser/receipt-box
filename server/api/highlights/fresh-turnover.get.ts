@@ -61,7 +61,8 @@ export default defineEventHandler(async (event) => {
     `
   ])
 
-  const breakdown: Record<string, { itemCount: number, totalSpend: number }> = {
+  type Bucket = { itemCount: number, totalSpend: number }
+  const breakdown: Record<string, Bucket> & Record<'perishable' | 'pantry_bulk' | 'non_food' | 'untagged', Bucket> = {
     perishable: { itemCount: 0, totalSpend: 0 },
     pantry_bulk: { itemCount: 0, totalSpend: 0 },
     non_food: { itemCount: 0, totalSpend: 0 },

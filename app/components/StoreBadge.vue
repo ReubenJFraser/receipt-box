@@ -30,7 +30,7 @@ const config = computed(() => ({
 <template>
   <span class="inline-flex max-w-full items-center gap-1.5 rounded-full border border-line bg-surface font-medium" :class="size === 'sm' ? 'px-2 py-0.5 text-xs' : 'px-2.5 py-1 text-sm'" :title="label" :role="showLabel ? undefined : 'img'" :aria-label="showLabel ? undefined : label">
     <img v-if="logo && !failed" :src="logo" alt="" class="w-auto max-w-24 shrink-0 object-contain rounded-sm bg-white px-0.5" :class="key === 'aldi' ? (size === 'sm' ? 'h-6' : 'h-8') : (size === 'sm' ? 'h-4' : 'h-5')" @error="failed = true" />
-    <span v-else aria-hidden="true" class="inline-flex size-4 shrink-0 items-center justify-center rounded-full text-[10px] font-bold" :class="config.color">{{ config.letter }}</span>
+    <span v-else aria-hidden="true" class="inline-flex size-4 shrink-0 items-center justify-center rounded-full text-xs font-bold" :class="config.color">{{ config.letter }}</span>
     <span v-if="showLabel" class="min-w-0 break-words">{{ label }}</span>
   </span>
 </template>

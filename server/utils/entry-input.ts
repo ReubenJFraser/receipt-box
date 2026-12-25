@@ -42,7 +42,7 @@ function isCalendarDate(value: string) {
     && date.getUTCDate() === day
 }
 
-export function normalizeEntry(input: Record<string, unknown>): EntryInput {
+export function normalizeEntry(input: Record<string, unknown>, options: { inferShelfLife?: boolean } = {}): EntryInput {
   const rawDate = input.purchasedOn ?? input.food_Date ?? input.date ?? ''
   const purchasedOn = rawDate instanceof Date
     ? rawDate.toISOString().slice(0, 10)
@@ -83,8 +83,9 @@ export function normalizeEntry(input: Record<string, unknown>): EntryInput {
 
   let shelfLifeType: ShelfLifeType | null | undefined
   try {
-    shelfLifeType = normalizeShelfLifeType(input.shelfLifeType ?? input.shelf_life_type ?? input.Shelf_Life_Type)
-    if (shelfLifeType === undefined) {
+    const key = ['shelfLifeType', 'shelf_life_type', 'Shelf_Life_Type'].find(key => Object.hasOwn(input, key))
+    shelfLifeType = normalizeShelfLifeType(key === undefined ? undefined : input[key])
+    if (shelfLifeType === undefined && options.inferShelfLife !== false) {
       shelfLifeType = inferShelfLifeType({ item, category, nonGrocery: truthy(input.nonGrocery ?? input.Non_Grocery) })
     }
   } catch (error) {

@@ -11,10 +11,10 @@ export async function insertEntry(entry: Omit<GroceryEntry, 'id' | 'receiptId' |
     const [inserted] = await tx<{ id: string }[]>`
       INSERT INTO grocery_entries (
         receipt_id, position, item, size, unit, price,
-        sale_item, non_grocery, notes
+        sale_item, non_grocery, notes, shelf_life_type
       ) VALUES (
         ${receiptId}, ${await nextPosition(tx, receiptId)}, ${entry.item}, ${entry.size}, ${entry.unit}, ${entry.price}, ${entry.saleItem},
-        ${entry.nonGrocery}, ${entry.notes}
+        ${entry.nonGrocery}, ${entry.notes}, ${entry.shelfLifeType}
       )
       RETURNING id
     `

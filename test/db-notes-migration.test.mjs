@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { describe, test } from 'node:test'
 
-const db = await readFile(new URL('../server/utils/db.ts', import.meta.url), 'utf8')
+const db = (await readFile(new URL('../server/utils/db.ts', import.meta.url), 'utf8')).replace(/\r\n/g, '\n')
 
 describe('notes database migration', () => {
   test('truncates legacy notes before adding a database length constraint', () => {

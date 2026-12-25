@@ -34,7 +34,7 @@ export default defineEventHandler(async (event) => {
     if (entryId !== null && !/^\d+$/.test(entryId)) errors.push(`Line ${index + 1}: Invalid entry id`)
     entryIds.push(entryId)
     try {
-      entries.push(normalizeEntry({ ...line, purchasedOn, location }))
+      entries.push(normalizeEntry({ ...line, purchasedOn, location }, { inferShelfLife: entryId === null }))
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Invalid line'
       errors.push(`Line ${index + 1}: ${message}`)
@@ -75,17 +75,19 @@ export default defineEventHandler(async (event) => {
           UPDATE grocery_entries SET
             item = ${entry.item}, size = ${entry.size}, unit = ${entry.unit}, price = ${entry.price},
             sale_item = ${entry.saleItem},
-            non_grocery = ${entry.nonGrocery}, notes = ${entry.notes}, updated_at = now()
+            non_grocery = ${entry.nonGrocery}, notes = ${entry.notes},
+            shelf_life_type = CASE WHEN ${entry.shelfLifeType !== undefined} THEN ${entry.shelfLifeType ?? null}::text ELSE shelf_life_type END,
+            updated_at = now()
           WHERE id = ${entryId} AND receipt_id = ${id}
         `
       } else {
         await tx`
           INSERT INTO grocery_entries (
             receipt_id, position, item, size, unit, price,
-            sale_item, non_grocery, notes
+            sale_item, non_grocery, notes, shelf_life_type
           ) VALUES (
             ${id}, ${await nextPosition(tx, id)}, ${entry.item}, ${entry.size}, ${entry.unit}, ${entry.price}, ${entry.saleItem},
-            ${entry.nonGrocery}, ${entry.notes}
+            ${entry.nonGrocery}, ${entry.notes}, ${entry.shelfLifeType ?? null}
           )
         `
       }

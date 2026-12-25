@@ -77,7 +77,7 @@ const perishableShare = computed(() => {
       <div class="grid gap-3 rounded-card border border-line bg-surface p-4">
         <div>
           <p class="m-0 text-xs font-medium text-muted uppercase tracking-[0.06em]">Perishable spend</p>
-          <p class="m-0 mt-1 font-display text-3xl font-bold tabular-nums">{{ formatCurrency(data.totalSpend) }}</p>
+          <p class="m-0 mt-1 font-display text-display font-bold tabular-nums">{{ formatCurrency(data.totalSpend) }}</p>
           <p class="m-0 mt-1 text-xs text-muted">
             {{ data.itemCount }} {{ data.itemCount === 1 ? 'item' : 'items' }} · {{ perishableShare }}% of {{ formatCurrency(totalWindowSpend) }} total
           </p>
