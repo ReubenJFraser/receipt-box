@@ -414,6 +414,8 @@ function unitCurrency(value: number) {
         <SpendingSummary :period="selectedPeriod" />
       </div>
 
+      <FreshTurnoverCard />
+
       <section class="highlight-panel mb-10 border-t border-line pt-6" aria-labelledby="category-price-heading">
         <div class="mb-4 flex items-end justify-between gap-5 max-sm:items-start">
           <div>
