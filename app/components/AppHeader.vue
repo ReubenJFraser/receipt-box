@@ -21,6 +21,7 @@ const displayName = computed(() => userDisplayName(user.value))
 const { enabled: askEnabled } = useAskConfig()
 const links = computed(() => [
   { to: '/', label: 'Receipts', icon: 'i-lucide-receipt-text' },
+  { to: '/import', label: 'Import', icon: 'i-lucide-upload' },
   { to: '/highlights', label: 'Highlights', icon: 'i-lucide-sparkles' },
   ...(askEnabled.value ? [{ to: '/ask', label: 'Ask', icon: 'i-lucide-message-circle' }] : []),
   { to: '/recipes', label: 'Recipes', icon: 'i-lucide-chef-hat' },
