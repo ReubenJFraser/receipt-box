@@ -2,7 +2,7 @@ import { normalizeUnit } from '../../shared/utils/units.ts'
 import { normalizeStoreName } from '../../shared/utils/store-name.ts'
 import { normalizeCategory } from '../../shared/utils/category.ts'
 import { maxEntryNotesLength } from '../../shared/utils/entry-notes.ts'
-import { normalizeShelfLifeType, type ShelfLifeType } from '../../shared/utils/shelf-life.ts'
+import { inferShelfLifeType, normalizeShelfLifeType, type ShelfLifeType } from '../../shared/utils/shelf-life.ts'
 
 export type EntryInput = {
   purchasedOn: string
@@ -84,6 +84,9 @@ export function normalizeEntry(input: Record<string, unknown>): EntryInput {
   let shelfLifeType: ShelfLifeType | null | undefined
   try {
     shelfLifeType = normalizeShelfLifeType(input.shelfLifeType ?? input.shelf_life_type ?? input.Shelf_Life_Type)
+    if (shelfLifeType === undefined) {
+      shelfLifeType = inferShelfLifeType({ item, category, nonGrocery: truthy(input.nonGrocery ?? input.Non_Grocery) })
+    }
   } catch (error) {
     throw createError({ statusCode: 400, statusMessage: error instanceof Error ? error.message : 'Invalid shelf_life_type' })
   }
