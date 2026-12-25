@@ -489,7 +489,7 @@ async function confirmRemoveEntry() {
             <header class="flex items-center gap-[0.8125rem] pb-5 text-left max-sm:flex-wrap">
               <div class="grid size-[2.625rem] flex-[0_0_auto] place-items-center rounded-input text-title text-accent-strong bg-accent-soft" aria-hidden="true"><UIcon name="i-lucide-store" /></div>
               <div class="min-w-0 flex-1">
-                <h2 class="text-title leading-[1.05]">{{ receipt.location }}</h2>
+                <h2 class="text-title leading-[1.05]"><StoreBadge :name="receipt.location" /></h2>
                 <p class="[margin:0.25rem_0_0] text-muted text-xs">{{ dateLabel(receipt.purchasedOn) }}<span class="ml-2.5 font-[650] text-accent-strong">{{ receipt.itemCount }} {{ receipt.itemCount === 1 ? 'item' : 'items' }}</span></p>
               </div>
               <UButton class="self-start" :to="`/receipts/${receipt.id}`" label="Edit receipt" icon="i-lucide-pencil" color="neutral" variant="outline" size="sm" />
@@ -547,7 +547,7 @@ async function confirmRemoveEntry() {
                 <tbody>
                   <tr v-for="receipt in receiptData.receipts" :key="receipt.id" tabindex="0" :class="[tableRow, cardRow, 'max-sm:min-w-0 max-sm:grid-cols-[minmax(0,1fr)] min-[360px]:max-sm:grid-cols-[1fr_auto] max-sm:gap-y-2.5 max-sm:gap-x-3.5']" @click="focusHistoryRow" @dblclick="openReceipt(receipt, $event)">
                     <td data-label="Date" :class="[tableCell, cardCell, 'max-sm:col-span-full max-sm:text-base']"><strong>{{ dateLabel(receipt.purchasedOn) }}</strong></td>
-                    <td data-label="Store" :class="[tableCell, cardCell, 'max-sm:col-span-full max-sm:wrap-anywhere']"><span class="inline-flex items-center gap-2"><UIcon class="text-accent" name="i-lucide-store" aria-hidden="true" />{{ receipt.location }}</span></td>
+                    <td data-label="Store" :class="[tableCell, cardCell, 'max-sm:col-span-full max-sm:wrap-anywhere']"><StoreBadge :name="receipt.location" size="sm" /></td>
                     <td data-label="Items" :class="[tableCell, cardCell, 'text-right text-muted tabular-nums max-sm:col-start-1 max-sm:row-start-3 max-sm:text-left']">{{ receipt.itemCount }}</td>
                     <td data-label="Total" :class="[tableCell, cardCell, 'text-right font-[750] text-accent-strong tabular-nums max-sm:col-start-1 max-sm:row-start-4 min-[360px]:max-sm:col-start-2 min-[360px]:max-sm:row-start-3 max-sm:justify-items-end']">{{ formatCurrency(receipt.total) }}</td>
                     <td :class="[tableCell, cardCellBare, 'text-right max-sm:col-span-full']"><NuxtLink class="inline-flex items-center gap-1.25 text-sm text-muted hover:text-accent-strong hover:underline hover:underline-offset-[3px] focus-visible:text-accent-strong focus-visible:underline focus-visible:underline-offset-[3px] max-sm:w-full max-sm:justify-end max-sm:border-t max-sm:border-line max-sm:pt-1.5" :to="`/receipts/${receipt.id}`" :aria-label="`Edit ${receipt.location} receipt from ${dateLabel(receipt.purchasedOn)}`">Edit <UIcon class="size-3.5" name="i-lucide-arrow-up-right" aria-hidden="true" /></NuxtLink></td>
@@ -608,7 +608,7 @@ async function confirmRemoveEntry() {
                 <UBadge v-if="entry.nonGrocery" label="Non-grocery" color="neutral" variant="soft" />
               </span>
             </td>
-            <td data-label="Store" :class="[tableCell, cardCell]">{{ entry.location }}</td>
+            <td data-label="Store" :class="[tableCell, cardCell]"><StoreBadge :name="entry.location" size="sm" /></td>
             <td data-label="Size" :class="[tableCell, cardCell]">{{ packageSize(entry.size, entry.unit) }}</td>
             <td data-label="Price" :class="[tableCell, cardCell, 'text-right max-sm:text-left']"><strong>{{ formatCurrency(entry.price) }}</strong></td>
             <td data-label="Normalized" :class="[tableCell, cardCell, 'text-right max-sm:text-left']">{{ entry.costPerUnit === null ? '—' : formatCurrency(entry.costPerUnit) }}</td>

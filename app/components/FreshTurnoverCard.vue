@@ -85,7 +85,7 @@ const perishableShare = computed(() => {
 
         <ul v-if="data.items.length" class="m-0 grid list-none gap-1.5 border-t border-line pt-3 p-0 text-sm">
           <li v-for="entry in data.items.slice(0, 5)" :key="entry.id" class="flex items-baseline justify-between gap-3">
-            <span class="truncate">{{ entry.item }} <span class="text-xs text-muted">· {{ entry.location }}</span></span>
+            <span class="truncate">{{ entry.item }} <StoreBadge :name="entry.location" size="sm" /></span>
             <strong class="shrink-0 tabular-nums">{{ formatCurrency(entry.price) }}</strong>
           </li>
         </ul>

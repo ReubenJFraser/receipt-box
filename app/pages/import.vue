@@ -197,7 +197,7 @@ async function importRecords() {
           <tbody>
             <tr v-for="(row, index) in records" :key="`${row.item}-${index}`" class="border-b border-line last:border-b-0">
               <td class="px-2 py-2 whitespace-nowrap tabular-nums">{{ row.purchasedOn }}</td>
-              <td class="px-2 py-2 whitespace-nowrap">{{ row.location }}</td>
+              <td class="px-2 py-2 whitespace-nowrap"><StoreBadge :name="row.location" size="sm" /></td>
               <td class="px-2 py-2 font-medium">{{ row.item }}</td>
               <td class="px-2 py-2 whitespace-nowrap text-muted">{{ row.size !== null ? `${row.size} ${row.unit ?? ''}`.trim() : '—' }}</td>
               <td class="px-2 py-2 whitespace-nowrap tabular-nums">{{ formatCurrency(row.price) }}</td>

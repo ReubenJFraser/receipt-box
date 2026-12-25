@@ -381,7 +381,7 @@ function packageLabel(entry: HistoryEntry) {
             <tbody class="max-sm:grid max-sm:gap-2.5">
               <tr v-for="point in tableRows" :key="point.id" class="max-sm:grid max-sm:grid-cols-2 max-sm:gap-2.5 max-sm:rounded-card max-sm:border max-sm:border-line max-sm:bg-surface max-sm:p-3.5">
                 <td data-label="Date" :class="tdData">{{ dateLabel(point.purchasedOn) }} <SaleMark v-if="point.saleItem" /></td>
-                <td data-label="Store" :class="tdData">{{ point.location }}</td>
+                <td data-label="Store" :class="tdData"><StoreBadge :name="point.location" size="sm" /></td>
                 <td data-label="Package" :class="tdData">{{ packageLabel(point) }}</td>
                 <td data-label="Price" :class="[tdData, 'text-right max-sm:text-left']">{{ formatCurrency(point.price) }}</td>
                 <td data-label="Normalized" :class="[tdData, 'text-right max-sm:text-left']"><strong>{{ formatCurrency(point.normalizedPrice) }}</strong> <span class="mt-0.5 block text-sm text-muted">{{ point.basisLabel }}</span></td>
