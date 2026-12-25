@@ -27,7 +27,8 @@ async function saveEntries(entries: EntryInput[]) {
         price: entry.price,
         sale_item: entry.saleItem,
         non_grocery: entry.nonGrocery,
-        notes: entry.notes
+        notes: entry.notes,
+        shelf_life_type: entry.shelfLifeType ?? null
       }))
       await tx`INSERT INTO grocery_entries ${tx(rows)}`
     }
