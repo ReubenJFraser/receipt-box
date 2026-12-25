@@ -467,8 +467,8 @@ export async function migrate() {
       SELECT entries.id, entries.receipt_id, receipts.purchased_on,
         entries.item, stores.name AS location, entries.size, entries.unit,
         entries.price, entries.cost_per_unit, entries.sale_item, entries.non_grocery,
-        entries.notes, entries.shelf_life_type, entries.created_at, entries.updated_at, categories.name AS category,
-        entries.position
+        entries.notes, entries.created_at, entries.updated_at, categories.name AS category,
+        entries.position, entries.shelf_life_type
       FROM grocery_entries entries
       INNER JOIN grocery_receipts receipts ON receipts.id = entries.receipt_id
       INNER JOIN grocery_stores stores ON stores.id = receipts.store_id
